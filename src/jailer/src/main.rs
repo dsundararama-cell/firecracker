@@ -1,4 +1,5 @@
 // Copyright 2018 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+// Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
 use std::ffi::{CString, NulError, OsString};
@@ -114,6 +115,8 @@ pub enum JailerError {
     NotADirectory(PathBuf),
     #[error("Failed to open {0}: {1}")]
     Open(PathBuf, io::Error),
+    #[error("Failed to open the jail root as a new mount namespace: {0}")]
+    OpenTreeNamespace(io::Error),
     #[error("{}", format!("Failed to parse path {:?} into an OsString", .0).replace('\"', ""))]
     OsStringParsing(PathBuf, OsString),
     #[error("Failed to pivot root: {0}")]
@@ -134,6 +137,8 @@ pub enum JailerError {
     RmOldRootDir(io::Error),
     #[error("Failed to change current directory: {0}")]
     SetCurrentDir(io::Error),
+    #[error("Failed to join the new mount namespace: {0}")]
+    SetMountNs(io::Error),
     #[error("Failed to join network namespace: netns: {0}")]
     SetNetNs(io::Error),
     #[error("Failed to set limit for resource: {0}")]
